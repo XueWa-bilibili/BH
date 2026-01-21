@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BanGdle Helper</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./helper.css" />
+</head>
+
+<body>
+  <header class="header">
+    <h1>BanGdle Helper</h1>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">>
+      <button id="resetBtn" class="filter-btn" type="button">清空条件</button>
+    </div>
+  </header>
+
+  <main class="wrap helper-wrap">
+    <div class="helper-grid">
+      <!-- 左侧：条件面板 -->
+      <section class="panel">
+        <h2 class="panel-title">条件</h2>
+
+        <div class="section">
+          <div class="sec-title">乐队</div>
+          <div id="bandChips" class="chips"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">担当</div>
+          <div id="instChips" class="chips"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">学校</div>
+          <div id="schoolChips" class="chips"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">发色</div>
+          <div id="hairChips" class="chips"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">瞳色</div>
+          <div id="eyesChips" class="chips"></div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">年级</div>
+
+          <div class="range-row">
+            <label>最小</label>
+            <input id="minYear" type="number" step="1" placeholder="0" />
+            <label>最大</label>
+            <input id="maxYear" type="number" step="1" placeholder="4" />
+          </div>
+
+          <div class="mini-tool">
+            <div class="mini-row">
+              <input id="yearGuess" type="number" step="1" placeholder="你猜的年级(如 1)" />
+              <select id="yearRel">
+                <option value="">选择关系</option>
+                <option value=">">答案更大（↑）</option>
+                <option value="<">答案更小（↓）</option>
+                <option value="=">答案相等（绿色）</option>
+              </select>
+              <button id="applyYearRel" type="button" class="mini-btn">应用</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-title">身高</div>
+
+          <div class="range-row">
+            <label>最小</label>
+            <input id="minHeight" type="number" step="1" placeholder="140" />
+            <label>最大</label>
+            <input id="maxHeight" type="number" step="1" placeholder="180" />
+          </div>
+
+          <div class="mini-tool">
+            <div class="mini-row">
+              <input id="heightGuess" type="number" step="1" placeholder="你猜的身高(如 160)" />
+              <select id="heightRel">
+                <option value="">选择关系</option>
+                <option value=">">答案更高（↑）</option>
+                <option value="<">答案更矮（↓）</option>
+                <option value="=">答案相等（绿色）</option>
+              </select>
+              <button id="applyHeightRel" type="button" class="mini-btn">应用</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：候选结果 -->
+      <section class="panel">
+        <h2 class="panel-title">候选结果</h2>
+        <div id="summary" class="card muted">—</div>
+        <div id="results" class="result-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./helper.js"></script>
+</body>
+</html>
